@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boceto espejo portal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Mulish:wght@700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1c0002;padding:34px 12px}
+.re{position:relative;width:min(100%,430px);aspect-ratio:400/530}
+.rw{position:absolute;left:11%;right:11%;top:9%;bottom:9%;border-radius:50%;overflow:hidden;background:#245f8f;cursor:pointer;touch-action:none}
+.rw canvas{width:100%;height:100%;display:block}
+.rw::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 42px 12px rgba(2,18,38,.85),inset 0 0 9px 3px rgba(0,0,0,.75);pointer-events:none}
+.rg{position:absolute;left:8%;right:8%;top:6%;bottom:6%;border-radius:50%;animation:rp 4s ease-in-out infinite}
+@keyframes rp{0%,100%{box-shadow:0 0 40px 10px rgba(120,190,245,.38)}50%{box-shadow:0 0 72px 22px rgba(249,190,214,.42)}}
+.rf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+/* Los numeros van encima del agua, nitidos, con un vaiven suave */
+.rn{position:absolute;left:11%;right:11%;top:9%;bottom:9%;display:grid;place-items:center;align-content:center;gap:2px;pointer-events:none;color:#2e0003;animation:flota 5s ease-in-out infinite;filter:url(#agua)}
+.rn::before{content:"";position:absolute;left:8%;right:8%;top:20%;bottom:20%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.82),rgba(255,255,255,.5) 62%,rgba(255,255,255,0))}
+@keyframes flota{50%{transform:translateY(-6px)}}
+.rn>*{position:relative}
+.dias{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(84px,25vw,108px);line-height:.95;font-variant-numeric:lining-nums tabular-nums;text-shadow:0 0 16px #fff,0 0 4px #fff}
+.et{font-family:Mulish,sans-serif;font-weight:700;font-size:clamp(11px,3vw,13px);letter-spacing:.2em;text-shadow:0 0 8px #fff,0 0 3px #fff}
+.fila{display:flex;gap:clamp(10px,3vw,16px);margin-top:8px}
+.un{display:grid;justify-items:center;gap:3px}
+.un b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(34px,10vw,44px);line-height:1;font-variant-numeric:lining-nums tabular-nums;text-shadow:0 0 12px #fff,0 0 4px #fff}
+.un .et{font-size:11px;letter-spacing:.08em}
+</style>
+</head>
+<body>
+<div class="re">
+  <div class="rg"></div>
+  <div class="rw" id="rw"><canvas id="rc" aria-hidden="true"></canvas></div>
+  <div class="rn" role="timer" id="rn">
+    <span class="dias" id="d">00</span><span class="et" id="dl">DÍAS</span>
+    <div class="fila">
+      <div class="un"><b id="h">00</b><span class="et" id="hl">HORAS</span></div>
+      <div class="un"><b id="m">00</b><span class="et">MIN</span></div>
+      <div class="un"><b id="s">00</b><span class="et">SEG</span></div>
+    </div>
+  </div>
+  <svg class="rf" viewBox="0 0 400 530" aria-hidden="true">
+    <defs>
+      <filter id="agua" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="ondaT" type="fractalNoise" baseFrequency=".011 .019" numOctaves="1" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter>
+      <filter id="metal" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="2.3" result="a"/>
+        <feSpecularLighting in="a" surfaceScale="6" specularConstant="1.25" specularExponent="26" lighting-color="#ffffff" result="s"><fePointLight x="110" y="-90" z="240"/></feSpecularLighting>
+        <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+        <feDiffuseLighting in="a" surfaceScale="5" diffuseConstant="1.05" lighting-color="#dfe8f0" result="d"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting>
+        <feComposite in="d" in2="SourceAlpha" operator="in" result="d2"/>
+        <feMerge><feMergeNode in="d2"/><feMergeNode in="s2"/></feMerge>
+      </filter>
+      <radialGradient id="perla" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f4eef0"/><stop offset="1" stop-color="#a99aa2"/></radialGradient>
+    </defs>
+    <g filter="url(#metal)" fill="#fff" stroke="#fff">
+      <ellipse cx="200" cy="265" rx="168" ry="229" fill="none" stroke-width="6"/>
+      <ellipse cx="200" cy="265" rx="181" ry="242" fill="none" stroke-width="15"/>
+      <ellipse cx="200" cy="265" rx="193" ry="254" fill="none" stroke-width="3"/>
+      <g id="rm" stroke-width="0"></g>
+      <g stroke-width="0">
+        <path d="M200-14c7 15 18 23 33 25-9 6-12 14-11 24 12-9 28-8 42 3-17 2-30 11-37 25-10-9-19-14-27-14s-17 5-27 14c-7-14-20-23-37-25 14-11 30-12 42-3 1-10-2-18-11-24 15-2 26-10 33-25Z"/>
+        <path d="M200 544c7-15 18-23 33-25-9-6-12-14-11-24 12 9 28 8 42-3-17-2-30-11-37-25-10 9-19 14-27 14s-17-5-27-14c-7 14-20 23-37 25 14 11 30 12 42 3 1 10-2 18-11 24 15 2 26 10 33 25Z"/>
+        <path d="M4 265c11-8 17-19 18-32 6 9 13 12 22 12-9 10-9 30 0 40-9 0-16 3-22 12-1-13-7-24-18-32Z"/>
+        <path d="M396 265c-11-8-17-19-18-32-6 9-13 12-22 12 9 10 9 30 0 40 9 0 16 3 22 12 1-13 7-24 18-32Z"/>
+      </g>
+    </g>
+    <g id="rp"></g>
+    <ellipse id="rs" cx="200" cy="265" rx="181" ry="242" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="70 1400" opacity=".85"/>
+    <circle cx="200" cy="34" r="9" fill="#5a0208" stroke="#fff" stroke-width="2"/><circle cx="197" cy="31" r="2.6" fill="#fff" opacity=".85"/>
+    <circle cx="200" cy="496" r="9" fill="#5a0208" stroke="#fff" stroke-width="2"/><circle cx="197" cy="493" r="2.6" fill="#fff" opacity=".85"/>
+  </svg>
+</div>
+<script>
+(function(){
+var m='',p='',i,a,N=36;
+for(i=0;i<N;i++){a=i/N*Math.PI*2;var c=Math.cos(a),s=Math.sin(a);if((Math.abs(c)<.14)||(Math.abs(s)<.09))continue;var x=200+c*193,y=265+s*254,g=a*180/Math.PI+90;
+m+='<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+g.toFixed(1)+')"><path d="M-14 4C-16-9-5-16 0-6C5-16 16-9 14 4C9-3 5-1 0 5C-5-1-9-3-14 4Z"/><circle cy="-11" r="2.3"/></g>'}
+document.getElementById('rm').innerHTML=m;
+for(i=0;i<72;i++){a=i/72*Math.PI*2;p+='<circle cx="'+(200+Math.cos(a)*172.5).toFixed(1)+'" cy="'+(265+Math.sin(a)*233.5).toFixed(1)+'" r="3.5" fill="url(#perla)"/>'}
+document.getElementById('rp').innerHTML=p;
+var brillo=document.getElementById('rs'),off=0;
+var meta=new Date('2026-12-06T00:00:00-05:00').getTime();
+function dos(n){return (n<10?'0':'')+n}
+function tic(){var f=Math.max(0,meta-Date.now()),q=Math.floor(f/1000),d=Math.floor(q/86400),h=Math.floor(q%86400/3600),mi=Math.floor(q%3600/60);
+document.getElementById('d').textContent=dos(d);document.getElementById('dl').textContent=d===1?'DÍA':'DÍAS';
+document.getElementById('h').textContent=dos(h);document.getElementById('hl').textContent=h===1?'HORA':'HORAS';
+document.getElementById('m').textContent=dos(mi);document.getElementById('s').textContent=dos(q%60);
+document.getElementById('rn').setAttribute('aria-label','Faltan '+d+' días, '+h+' horas y '+mi+' minutos');
+setTimeout(tic,(f%1000)+12)}
+tic();
+var cv=document.getElementById('rc'),gl=cv.getContext('webgl',{antialias:false,alpha:false});
+if(!gl){return}
+var vs='attribute vec2 a;varying vec2 u;void main(){u=a*.5+.5;gl_Position=vec4(a,0.,1.);}';
+var fs='precision highp float;varying vec2 u;uniform float T;uniform float AS;uniform vec4 R[10];'+
+'float h1(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}'+
+'float no(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}'+
+'float fb(vec2 p){float v=0.,a=.56;for(int i=0;i<3;i++){v+=a*no(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return v;}'+
+'float H(vec2 p){float r=length(p),an=atan(p.y,p.x)+r*2.6-T*.26;vec2 s=vec2(cos(an),sin(an))*r*2.1;float w=fb(s*1.6+T*.1);float b=fb(s*2.2+w*1.7-T*.09)*.62;b+=sin(r*16.-T*1.1)*.012*(1.-r*.4);'+
+'for(int i=0;i<10;i++){vec4 q=R[i];if(q.w>0.){float e=T-q.z;if(e>0.&&e<5.){float d=length(p-q.xy);float fr=e*.42;b+=q.w*sin((d-fr)*46.)*exp(-pow((d-fr)*5.5,2.))*exp(-e*.72)*(.35+.65/(1.+d*3.));}}}return b;}'+
+'void main(){vec2 p=(u-.5)*2.;p.y*=AS;float e=.0065;float h=H(p);float hx=H(p+vec2(e,0.)),hy=H(p+vec2(0.,e));vec3 n=normalize(vec3((h-hx)/e*.1,(h-hy)/e*.1,1.));'+
+'float ee=length((u-.5)*2.);vec2 ru=u+n.xy*.075;'+
+'vec3 hond=vec3(.012,.085,.20),med=vec3(.13,.46,.74),cla=vec3(.72,.90,1.),ros=vec3(.99,.78,.86);'+
+'float cen=1.-smoothstep(.1,.98,ee);'+
+'vec3 c=mix(med,cla,clamp(h*1.25+cen*.72-.18,0.,1.));'+
+'c=mix(c,ros,smoothstep(.36,.62,fb(ru*3.+T*.05+h*2.))*.3*cen);'+
+'c*=.88+.42*fb(p*3.+n.xy*3.);'+
+'c=mix(c,hond,pow(ee,2.5)*.96);'+
+'float cau=pow(max(0.,1.-abs(sin((h+fb(p*2.5+T*.2)*.3)*13.))),5.);c+=cau*vec3(.92,.98,1.)*.2*(.2+cen);'+
+'vec3 v=vec3(0.,0.,1.),l1=normalize(vec3(-.42,.58,.68)),l2=normalize(vec3(.55,-.3,.72));'+
+'float sp=pow(max(dot(reflect(-l1,n),v),0.),130.)*1.45+pow(max(dot(reflect(-l2,n),v),0.),70.)*.42;c+=sp*vec3(1.,.99,.97);'+
+'float fre=pow(1.-max(n.z,0.),3.);c+=fre*vec3(.85,.93,1.)*.72;'+
+'gl_FragColor=vec4(pow(clamp(c,0.,1.),vec3(.96)),1.);}';
+function sh(t,src){var o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o}
+var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);var la=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(la);gl.vertexAttribPointer(la,2,gl.FLOAT,false,0,0);
+var uT=gl.getUniformLocation(pr,'T'),uA=gl.getUniformLocation(pr,'AS'),uR=gl.getUniformLocation(pr,'R');
+var ondas=new Float32Array(40),idx=0,t0=performance.now(),T=0,AS=1;
+function medida(){var w=cv.clientWidth,h=cv.clientHeight,d=Math.min(devicePixelRatio||1,1.5);if(!w)return;cv.width=Math.round(w*d);cv.height=Math.round(h*d);gl.viewport(0,0,cv.width,cv.height);AS=h/w}
+medida();addEventListener('resize',medida);
+function onda(xn,yn,am){ondas[idx*4]=xn;ondas[idx*4+1]=yn;ondas[idx*4+2]=T;ondas[idx*4+3]=am;idx=(idx+1)%10}
+function pos(e){var r=cv.getBoundingClientRect();return [((e.clientX-r.left)/r.width-.5)*2,-((e.clientY-r.top)/r.height-.5)*2*AS]}
+var w=document.getElementById('rw'),ult=0;
+w.addEventListener('pointerdown',function(e){var q=pos(e);onda(q[0],q[1],.11)});
+w.addEventListener('pointermove',function(e){if(T-ult<.2)return;ult=T;var q=pos(e);onda(q[0],q[1],.045)});
+var prox=.3,ondaT=document.getElementById('ondaT'),cf=0;
+function cuadro(now){requestAnimationFrame(cuadro);T=(now-t0)/1000;off-=4;brillo.setAttribute('stroke-dashoffset',off);
+if(T>prox){var an=Math.random()*6.283,r=Math.sqrt(Math.random())*.8;onda(Math.cos(an)*r,Math.sin(an)*r*AS,.05+Math.random()*.05);prox=T+.9+Math.random()*1.3}
+if(++cf%3===0)ondaT.setAttribute('baseFrequency',(.011+Math.sin(T*.7)*.0016).toFixed(4)+' '+(.019+Math.cos(T*.5)*.0022).toFixed(4));
+gl.uniform1f(uT,T);gl.uniform1f(uA,AS);gl.uniform4fv(uR,ondas);gl.drawArrays(gl.TRIANGLES,0,3)}
+requestAnimationFrame(cuadro);
+})();
+</script>
+</body>
+</html>

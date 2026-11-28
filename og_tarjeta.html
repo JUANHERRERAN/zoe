@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Mulish:wght@600&display=swap">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:1200px;height:630px;overflow:hidden}
+.t{position:relative;width:1200px;height:630px;background:linear-gradient(180deg,#ccbaa6,#e6d6c2 72%,#f6ecda)}
+.t img.foto{position:absolute;right:30px;bottom:-40px;height:680px;width:680px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 92%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 92%,transparent 100%)}
+.t::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(38,0,2,.97) 0,rgba(66,0,1,.92) 38%,rgba(66,0,1,0) 62%)}
+.r{position:absolute;right:0;top:0;width:250px;height:222px;z-index:2;transform:scaleX(-1)}
+.x{position:absolute;z-index:3;left:64px;top:0;bottom:0;width:560px;display:flex;flex-direction:column;justify-content:center;color:#fffafa}
+h1{margin:0;font:italic 400 92px/1.04 "DM Serif Display",Georgia,serif}
+p{margin:18px 0 0;font:italic 400 40px/1.15 "DM Serif Display",Georgia,serif;color:#f9d3df}
+</style>
+</head>
+<body>
+<div class="t">
+  <img class="foto" src="zoe_foto.webp" alt="">
+  <img class="r" src="rosas_ramo.png" alt="">
+  <div class="x"><h1>Mi Baby Shower</h1><p>Zoe Adhara</p></div>
+</div>
+</body>
+</html>
